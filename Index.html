@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My School</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+body {
+    scroll-behavior: smooth;
+}
+
+/* Navbar */
+nav {
+    background: #2c3e50;
+    padding: 15px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Sections */
+section {
+    padding: 100px 20px;
+    min-height: 100vh;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 1s;
+}
+
+section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Home */
+#home {
+    background: linear-gradient(to right, #3498db, #6dd5fa);
+    color: white;
+}
+
+/* Notice Board */
+#notice {
+    background: #fff3cd;
+}
+
+.notice-box {
+    width: 80%;
+    margin: auto;
+    height: 150px;
+    overflow: hidden;
+    border: 2px solid #f39c12;
+    border-radius: 10px;
+    background: white;
+}
+
+.notice-content {
+    animation: scrollUp 10s linear infinite;
+}
+
+.notice-content p {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+@keyframes scrollUp {
+    0% {transform: translateY(100%);}
+    100% {transform: translateY(-100%);}
+}
+
+/* About */
+#about { background: #ecf0f1; }
+
+/* Courses */
+.course-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.course {
+    background: #3498db;
+    color: white;
+    padding: 20px;
+    margin: 10px;
+    width: 200px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.course:hover { transform: scale(1.1); }
+
+/* Gallery */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.gallery img {
+    width: 200px;
+    margin: 10px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.gallery img:hover { transform: scale(1.1); }
+
+/* Contact */
+form {
+    max-width: 400px;
+    margin: auto;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    padding: 10px;
+    background: #2c3e50;
+    color: white;
+    border: none;
+}
+
+/* Social Media */
+.social a {
+    margin: 10px;
+    display: inline-block;
+    color: #2c3e50;
+    font-weight: bold;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#notice">Notice</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#courses">Courses</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<!-- Home -->
+<section id="home">
+<h1>Welcome to Our School</h1>
+<p>Empowering Students for a Bright Future</p>
+</section>
+
+<!-- Notice Board -->
+<section id="notice">
+<h2>📢 School Notice Board</h2>
+<div class="notice-box">
+<div class="notice-content">
+<p>📌 Admission Open for 2026-27</p>
+<p>📌 PTM on 15th June</p>
+<p>📌 Summer Vacation from 1st July</p>
+<p>📌 Annual Function Coming Soon</p>
+</div>
+</div>
+</section>
+
+<!-- About -->
+<section id="about">
+<h2>About Us</h2>
+<p>Our school provides quality education with modern teaching methods.</p>
+</section>
+
+<!-- Courses -->
+<section id="courses">
+<h2>Courses</h2>
+<div class="course-box">
+<div class="course">Science</div>
+<div class="course">Math</div>
+<div class="course">English</div>
+<div class="course">Computer</div>
+</div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+<h2>Gallery</h2>
+<div class="gallery">
+<img src="https://via.placeholder.com/200">
+<img src="https://via.placeholder.com/200">
+<img src="https://via.placeholder.com/200">
+<img src="https://via.placeholder.com/200">
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+<h2>Contact Us</h2>
+
+<form>
+<input type="text" placeholder="Name" required>
+<input type="email" placeholder="Email" required>
+<textarea placeholder="Message"></textarea>
+<button>Send</button>
+</form>
+
+<div class="social">
+<h3>Follow Us</h3>
+<a href="#">Facebook</a>
+<a href="#">Instagram</a>
+<a href="#">YouTube</a>
+</div>
+
+</section>
+
+<script>
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+        const top = window.scrollY;
+        const offset = sec.offsetTop - 200;
+        const height = sec.offsetHeight;
+
+        if (top >= offset && top < offset + height) {
+            sec.classList.add("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
